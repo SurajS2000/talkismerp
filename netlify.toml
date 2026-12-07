@@ -3,13 +3,12 @@
   command = "npm run build"
   publish = "dist"
 
-# Optional: uncomment and replace <EC2_PUBLIC_IP> to proxy /api requests over HTTPS via Netlify
-# (avoids browser Mixed Content errors if your EC2 backend runs on HTTP without SSL)
-# [[redirects]]
-#   from = "/api/*"
-#   to = "http://<EC2_PUBLIC_IP>:5000/api/:splat"
-#   status = 200
-#   force = true
+# Proxy /api requests through Netlify HTTPS to your EC2 Nginx port 80
+[[redirects]]
+  from = "/api/*"
+  to = "http://3.91.189.210/api/:splat"
+  status = 200
+  force = true
 
 [[redirects]]
   from = "/*"
