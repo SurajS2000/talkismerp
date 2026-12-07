@@ -1,19 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { employeesApi } from '../../api/client';
-import { CreateEmployeeModal } from './CreateEmployeeModal';
 import { DeleteEmployeeModal } from './DeleteEmployeeModal';
 import { EmployeeTable } from './EmployeeTable';
 import { PaginationBar } from './PaginationBar';
-
-function emptyEmployeeForm() {
-  return {
-    fullName: '',
-    email: '',
-    department: 'Engineering',
-    designation: 'Software Engineer',
-    phone: '',
-  };
-}
 
 export function AdminPortal({ token, onAuthError, onNotify }) {
   const [employees, setEmployees] = useState([]);
@@ -31,11 +21,6 @@ export function AdminPortal({ token, onAuthError, onNotify }) {
   const [editingRowId, setEditingRowId] = useState(null);
   const [inlineDraft, setInlineDraft] = useState(null);
   const [savingRowId, setSavingRowId] = useState(null);
-
-  const [isCreateOpen, setIsCreateOpen] = useState(false);
-  const [createForm, setCreateForm] = useState(emptyEmployeeForm);
-  const [createError, setCreateError] = useState('');
-  const [creating, setCreating] = useState(false);
 
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
@@ -111,31 +96,6 @@ export function AdminPortal({ token, onAuthError, onNotify }) {
     }
     return pages;
   }, [pagination]);
-
-  async function handleCreateSubmit(e) {
-    e.preventDefault();
-    setCreateError('');
-    setCreating(true);
-    try {
-      const result = await employeesApi.create(token, createForm);
-      setIsCreateOpen(false);
-      setSelectedDept('All');
-      setPage(1);
-      onNotify(
-        'success',
-        `Added ${result.employee.fullName} (${result.employee.email}). They can now sign in and create their password.`
-      );
-      await loadEmployees({ page: 1, department: 'All' });
-    } catch (err) {
-      if (err.status === 401 || err.status === 403) {
-        onAuthError(err.message);
-        return;
-      }
-      setCreateError(err.message);
-    } finally {
-      setCreating(false);
-    }
-  }
 
   function startInlineEdit(emp) {
     setEditingRowId(emp.id);
@@ -220,17 +180,9 @@ export function AdminPortal({ token, onAuthError, onNotify }) {
           </div>
         </div>
 
-        <button
-          type="button"
-          className="btn-primary"
-          onClick={() => {
-            setCreateForm(emptyEmployeeForm());
-            setCreateError('');
-            setIsCreateOpen(true);
-          }}
-        >
+        <Link to="/admin/employees/new" className="btn-primary link-btn">
           + New employee
-        </button>
+        </Link>
       </div>
 
       <section className="panel" aria-labelledby="directory-heading">
@@ -331,16 +283,6 @@ export function AdminPortal({ token, onAuthError, onNotify }) {
           }}
         />
       </section>
-
-      <CreateEmployeeModal
-        isOpen={isCreateOpen}
-        onClose={() => setIsCreateOpen(false)}
-        form={createForm}
-        onFieldChange={(key, value) => setCreateForm((prev) => ({ ...prev, [key]: value }))}
-        onSubmit={handleCreateSubmit}
-        error={createError}
-        creating={creating}
-      />
 
       <DeleteEmployeeModal
         employee={deleteTarget}

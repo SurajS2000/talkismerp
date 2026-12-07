@@ -248,6 +248,45 @@ code,
   color: var(--text-muted);
 }
 
+.topbar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.topbar-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: max(2.25rem, var(--target-size));
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-block-end: 2px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover:not([aria-current='page']) {
+  background: var(--bg-muted);
+  color: var(--text-primary);
+}
+
+.nav-link[aria-current='page'] {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-block-end-color: var(--accent);
+}
+
 .topbar-user {
   display: flex;
   flex-wrap: wrap;
@@ -639,11 +678,13 @@ input:user-invalid {
   min-inline-size: 0;
 }
 
-/* Buttons */
-button {
+/* Buttons & Link Buttons */
+button,
+.link-btn {
   font: inherit;
   font-size: 0.9375rem;
   font-weight: 600;
+  text-decoration: none;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   padding: 0.5rem 0.95rem;
@@ -1275,7 +1316,9 @@ dialog::backdrop {
   }
 
   .btn-primary,
-  .dept-tab[aria-pressed='true'] {
+  .dept-tab[aria-pressed='true'],
+  .page-btn[aria-current='page'],
+  .nav-link[aria-current='page'] {
     background: Highlight;
     color: HighlightText;
   }

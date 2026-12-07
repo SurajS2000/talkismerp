@@ -41,12 +41,12 @@ talkism erp/
         └── components/
             ├── admin/
             │   ├── AdminPortal.jsx
-            │   ├── CreateEmployeeModal.jsx
             │   ├── DeleteEmployeeModal.jsx
             │   ├── EmployeeTable.jsx
             │   └── PaginationBar.jsx
             ├── auth/
-            │   └── AuthView.jsx
+            │   ├── AuthView.jsx
+            │   └── ProtectedRoute.jsx
             ├── employee/
             │   └── EmployeePortal.jsx
             └── ui/
@@ -56,6 +56,12 @@ talkism erp/
                 ├── Navbar.jsx
                 ├── NativeModal.jsx
                 └── PasswordInput.jsx
+        └── pages/
+            ├── AddEmployeePage.jsx
+            ├── AdminDashboardPage.jsx
+            ├── EmployeeProfilePage.jsx
+            ├── LoginPage.jsx
+            └── NotFoundPage.jsx
 ```
 
 ## Quick Start
